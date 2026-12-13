@@ -1,5 +1,21 @@
-bin/
-*.test
-*.out
-.DS_Store
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+dist/
+
+# 데이터 — 원본·중간 산출물은 이용 조건 확인 전까지 커밋하지 않는다. 공개 가능한 샘플만 data/ 에 둔다.
+data/raw/
+data/interim/
+*.duckdb
+
+# 생성 리포트 산출물(재현 가능 — 스크립트로 다시 만든다)
+reports/output/
+
+# 편집기 · OS
 .idea/
+.DS_Store

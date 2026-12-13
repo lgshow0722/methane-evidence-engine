@@ -1,33 +1,40 @@
-# Carbon-Aware Kubernetes Platform
+# Korea Energy Optimizer
 
-Kubernetes 워크로드의 전력 소비량·탄소배출량을 추정하고 최적화를 추천하는 개인 오픈소스 프로젝트.
-기획서: [docs/plan.md](docs/plan.md)
+한국형 재생에너지 최적화 엔진. 제주도 재생에너지 출력제어 문제를 첫 번째 연구 대상으로 삼는 개인 오픈소스 프로젝트.
+
+- 상태: 초기 기획 / 가설 검증 전. 아직 최적화 결과가 없다.
+- 기획서: [docs/plan.md](docs/plan.md)
+- 기술 스택 결정: [docs/adr/0001-tech-stack.md](docs/adr/0001-tech-stack.md)
+
+## 연구 질문
+
+제주 지역의 기상·발전·수요 데이터를 활용해 ESS 충·방전을 최적화하면, 기존 운영 방식보다 재생에너지 출력제어를 얼마나 줄일 수 있는가?
+
+이 프로젝트의 결과는 오프라인 시뮬레이션이다. 실제 계통 효과나 실제 탄소 감축 실적이 아니다.
 
 ## 구조
 
 ```
-cmd/analyzer       읽기 전용 분석 API (/healthz, /api/v1/energy/namespaces?window=1h)
-internal/carbon    gCO2e = Σ kWh × gCO2e/kWh
-internal/prom      Prometheus instant query 클라이언트 (stdlib)
-internal/energy    Kepler 지표 → Namespace별 에너지 집계
-deploy/kind        로컬 kind 클러스터 (control-plane 1 + worker 1)
-deploy/monitoring  kube-prometheus-stack values
-deploy/kepler      Kepler values (로컬은 fake meter)
-deploy/load        CPU 부하 워크로드
+src/energy_optimizer   최적화 엔진 패키지
+tests                  단위 · 불변식 테스트
+docs/plan.md           기획서
+docs/adr               설계 결정 기록
 ```
 
-## 로컬 실행
+로드맵이 진행되면서 `ingestion`, `models`, `optimization`, `simulation`, `evaluation` 하위 패키지가 추가된다(기획서 §9).
 
-필요 도구: Go, Docker, kind, kubectl, helm.
+## 개발
+
+필요 도구: [uv](https://docs.astral.sh/uv/). Python 3.14 는 uv 가 설치한다.
 
 ```sh
-make test          # 단위 테스트
-make env-up        # kind + Prometheus/Grafana + Kepler
-make load-up       # CPU 부하 워크로드
-make prom-forward  # 별도 터미널: Prometheus :9090
-make run           # analyzer :8080
-curl 'localhost:8080/api/v1/energy/namespaces?window=15m'
-make cluster-down
+uv sync                      # 가상환경과 의존성 설치
+uv run pytest                # 테스트
+uv run ruff format           # 포맷
+uv run ruff check            # 린트
+uv run mypy                  # 타입 검사
 ```
 
-macOS 의 kind 는 RAPL/hwmon 센서가 없어 Kepler fake meter 를 쓴다. 수치는 기능 검증용이며 실제 전력 검증은 물리 Linux 노드에서 한다.
+## 데이터
+
+원본 데이터(`data/raw/`)는 출처별 이용 조건을 확인하기 전까지 커밋하지 않는다. 공개 가능한 샘플만 `data/` 에 둔다.
