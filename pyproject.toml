@@ -1,7 +1,7 @@
 [project]
-name = "korea-energy-optimizer"
+name = "methane-evidence-engine"
 version = "0.1.0"
-description = "제주 출력제어를 첫 연구 대상으로 하는 재생에너지·ESS 최적화 엔진"
+description = "공개 관측 데이터로 메탄 배출 불확실성과 관측 공백을 분석하고 추가 조사 우선순위를 산출하는 연구형 엔진"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = []
@@ -11,7 +11,7 @@ requires = ["uv_build>=0.12,<0.13"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = "energy_optimizer"
+module-name = "mee"
 
 [tool.ruff]
 line-length = 100

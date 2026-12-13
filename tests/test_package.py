@@ -1,5 +1,5 @@
-import energy_optimizer
+import mee
 
 
 def test_version_matches_project_metadata() -> None:
-    assert energy_optimizer.__version__ == "0.1.0"
+    assert mee.__version__ == "0.1.0"
