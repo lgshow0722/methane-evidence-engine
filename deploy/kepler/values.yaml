@@ -1,0 +1,9 @@
+# Kepler values for the local kind cluster.
+config:
+  cpu:
+    # kind on macOS (Docker Desktop VM) exposes no RAPL/hwmon sensors, so use the fake meter.
+    # Numbers are for functional tests only. Use rapl/hwmon on a real Linux node.
+    preferredMeters: [fake]
+serviceMonitor:
+  enabled: true
+  interval: 30s
